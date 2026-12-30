@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080c13">
+  <title>Frontier · 人工智能前沿放映厅</title>
+  <meta name="description" content="从研究论文到开发者的亲身实验，跟着中文动画短片探索人工智能的不同方向。">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="media/genie.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="Frontier 首页"><img src="mark.svg" alt="">Frontier</a>
+    <nav aria-label="片库">
+      <button data-view="home" aria-current="page">发现</button>
+      <button data-view="saved">我的收藏</button>
+      <button data-view="history">观看历史</button>
+    </nav>
+    <div class="tools">
+      <button class="search-trigger" id="find" aria-label="搜索短片"><span data-icon="search"></span><span>搜索短片</span><kbd>/</kbd></button>
+      <button class="random" id="lucky" aria-label="随便看看"><span data-icon="shuffle"></span><span>随便看看</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="精选放映">
+      <div class="scenery"><img id="art" src="media/genie.webp" alt="" fetchpriority="high"></div>
+      <div class="wrap hero-core">
+        <div class="story" aria-live="polite">
+          <div id="eyebrow"></div>
+          <h1 id="headline">AI 生成的世界，<br>能走进去吗？</h1>
+          <p id="subhead">Genie 4 让世界随你的动作实时生成。<br>如果你转身再回来，刚才那棵树还在吗？</p>
+          <div class="actions"><button class="watch" id="play"><span data-icon="play"></span><span id="playText">立即播放</span></button>
+            <button class="circle" id="saveHero" aria-label="收藏短片"><span data-icon="bookmark"></span></button></div>
+        </div>
+        <div class="slider"><button id="prev" class="circle" aria-label="上一部精选"><span data-icon="left"></span></button>
+          <div id="dots"></div>
+          <button id="next" class="circle" aria-label="下一部精选"><span data-icon="right"></span></button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap library" aria-label="短片库">
+      <div class="shelf">
+        <h2 id="shelfTitle">探索前沿</h2>
+        <div class="tabs" id="tabs"></div>
+        <button class="filter" id="filter" aria-haspopup="dialog"><span data-icon="sliders"></span><span id="filterText">全部方向</span><span data-icon="down"></span></button>
+      </div>
+      <div id="feedback" hidden></div>
+      <div class="grid" id="grid"></div>
+      <p id="empty" hidden></p>
+      <button id="reset" hidden>浏览全部短片</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>Frontier &nbsp; / &nbsp; 人工智能前沿放映厅</span><button id="info">关于放映厅</button></footer>
+  <dialog id="chooser" aria-labelledby="chooserTitle">
+    <div class="dialog-bar"><h2 id="chooserTitle">探索方向</h2><button class="close" aria-label="关闭"><span data-icon="close"></span></button></div>
+    <div id="topics"></div>
+  </dialog>
+  <dialog id="search" aria-label="搜索短片">
+    <div class="search-field"><span data-icon="search"></span><input id="query" type="search" placeholder="搜问题、方向、作者或项目" aria-label="搜索关键词" maxlength="100" autocomplete="off"><button class="close" aria-label="关闭"><span data-icon="close"></span></button></div>
+    <div id="matches"></div>
+  </dialog>
+  <dialog id="player" aria-labelledby="nowTitle">
+    <div class="cinema">
+      <video playsinline controls preload="metadata" aria-label="短片播放器"></video>
+      <button class="close" aria-label="关闭播放"><span data-icon="close"></span></button>
+    </div>
+    <div class="details">
+      <div class="player-title"><h2 id="nowTitle"></h2><button class="circle" id="saveNow" aria-label="收藏短片"><span data-icon="bookmark"></span></button></div>
+      <div id="byline"></div><p id="change"></p>
+      <details><summary>看原始出处与说明</summary><div id="source"></div></details>
+      <div class="endline"><p id="question"></p><button class="random" id="another"><span data-icon="shuffle"></span>换个方向</button></div>
+    </div>
+  </dialog>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <div class="dialog-bar"><h2 id="aboutTitle">关于 Frontier</h2><button class="close" aria-label="关闭"><span data-icon="close"></span></button></div>
+    <p>这里收集人工智能领域正在发生的变化。一次实验、一篇论文、一个开发者的周末项目，都可以是一部短片的起点。</p>
+    <p>动画由程序绘制，用来解释想法。插画封面由人工智能生成，普通话旁白由语音模型合成。每部片下方都能找到原始材料和适用范围。</p>
+    <p>收藏和观看记录只保存在当前浏览器。按 / 搜索，按 Esc 关闭弹窗。</p>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

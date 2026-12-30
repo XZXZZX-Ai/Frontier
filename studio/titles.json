@@ -1,0 +1,6 @@
+{
+ "genie":"世界模型  /  Genie 4", "weather":"气象预测  /  WeatherNext", "predict":"动作规划  /  V-JEPA 2",
+ "dolphin":"动物交流  /  DolphinGemma", "fold":"分子科学  /  IsoDDE", "infra":"显存压缩  /  TurboQuant",
+ "vision":"视频追踪  /  SAM 3.1", "coffee":"机器人  /  π1","mind":"模型可解释性  /  Claude","auto":"智能体  /  autoresearch",
+ "brass":"作者实验  /  Ethan Mollick","tube":"个人软件  /  Andrej Karpathy"
+}

@@ -1,0 +1,8 @@
+<svg viewBox="0 0 52 48" xmlns="http://www.w3.org/2000/svg">
+<g fill="#ffda56">
+ <path fill-rule="evenodd" d="M44 23a18 18 0 1 1-36 0 18 18 0 1 1 36 0ZM21 15.8q0-1.9 1.8-.9l12 7.2q1.6.9 0 1.9l-12 7.1q-1.8 1-1.8-.9Z"/>
+ <path d="m44 1 1.6 4.3L50 7l-4.4 1.6L44 13l-1.5-4.4L38 7l4.5-1.7Z"/>
+</g>
+<path d="M11 23C-4 36 1 41 16 36s32-16 33-20q.7-4-8-2" stroke="#07131e" stroke-width="5.3" fill="none"/>
+<path d="M12 23C-5 37 1 43 17 37S49 21 49 16q.7-4-8-2" stroke="#ffda56" stroke-width="2.7" fill="none"/>
+</svg>

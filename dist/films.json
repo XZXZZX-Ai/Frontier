@@ -1,0 +1,226 @@
+[
+  {
+    "id": "coffee",
+    "title": "机器人怎么调好下一杯咖啡？",
+    "tags": [
+      "具身智能",
+      "机器人",
+      "多模态"
+    ],
+    "kind": "研究进展",
+    "source": "Physical Intelligence",
+    "date": "2026-12-16",
+    "url": "https://www.pi.website/blog/pi1",
+    "change": "π1 在训练时把动作和图文放在一起学。面对一台咖啡机，它会读取萃取用时，调整磨豆机，清理粉碗再试。",
+    "limit": "研究团队专门采集过这套设备上的操作数据。达到目标时长也不能说明味道更好。",
+    "question": "如果把目标换成「喝起来顺口」，机器人该向谁要反馈？",
+    "seconds": 37,
+    "project": "π1"
+  },
+  {
+    "id": "mind",
+    "title": "AI 写诗，会先想好韵脚吗？",
+    "tags": [
+      "模型可解释性",
+      "大语言模型",
+      "语言"
+    ],
+    "kind": "研究进展",
+    "source": "Anthropic",
+    "date": "2025-03-27",
+    "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+    "change": "Claude 3.5 Haiku 刚读完第一行诗，研究者就发现了和 rabbit（兔子）相关的信号。把它调弱，第二行竟改用 habit（习惯）收尾。",
+    "limit": "这次干预只解释了部分计算。它没有证明每个回答都提前拟好了结尾。",
+    "question": "押韵时会提前规划，那模型解释自己如何解题时，讲的一定是实际过程吗？",
+    "seconds": 39,
+    "project": "Claude"
+  },
+  {
+    "id": "dolphin",
+    "title": "AI 能听懂海豚在聊什么吗？",
+    "tags": [
+      "动物交流",
+      "声音",
+      "科学发现"
+    ],
+    "kind": "研究进展",
+    "source": "Wild Dolphin Project × Google",
+    "date": "2025-04-14",
+    "url": "https://blog.google/innovation-and-ai/products/dolphingemma/",
+    "change": "DolphinGemma 从野外录音学习声音的先后顺序。另一支团队在 2026 年公开了 OpenWhistle 数据集，观察同一群宽吻海豚长达五年。",
+    "limit": "两项工作用了不同的海豚群体。预测出下一声哨音，距离翻译它的含义还有一步。",
+    "question": "同一种口哨，换个同伴听，会不会得到完全不同的回应？",
+    "further": "https://arxiv.org/abs/2609.34839",
+    "seconds": 36,
+    "project": "DolphinGemma"
+  },
+  {
+    "id": "auto",
+    "title": "你睡着后，谁在替你跑实验？",
+    "tags": [
+      "科研智能体",
+      "大语言模型",
+      "开源工具"
+    ],
+    "kind": "开源项目",
+    "source": "Andrej Karpathy",
+    "date": "2026-03-07",
+    "url": "https://github.com/karpathy/autoresearch",
+    "change": "autoresearch 把一轮训练固定在五分钟。人写下实验规则，智能体自己改程序、读成绩，决定保留还是回退。",
+    "limit": "这里的成绩来自一组留出的文本，训练时间也受设备影响。它只覆盖研究工作中的一环。",
+    "question": "如果允许机器连评分标准也一起改，怎么判断它是在进步？",
+    "seconds": 38,
+    "project": "autoresearch"
+  },
+  {
+    "id": "brass",
+    "title": "他睡了一觉，AI 造了台黄铜语言机",
+    "tags": [
+      "创意计算",
+      "大语言模型",
+      "人机协作"
+    ],
+    "kind": "作者观点",
+    "source": "Ethan Mollick",
+    "date": "2026-12-21",
+    "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+    "change": "伊桑·莫利克只要求造一台复杂到夸张、只做一件小事的机器。Claude 选了一个认识 24 个词的机械语言模型，还把它做成了会运转的模拟器。",
+    "limit": "这是作者记录的一次尝试。机构没有实际造出来，重量、摩擦和磨损都未验证。",
+    "question": "目标足够模糊时，决定「做什么」的究竟是谁？",
+    "further": "https://github.com/emollick/yeoldetransformer",
+    "seconds": 38,
+    "project": "Ethan Mollick"
+  },
+  {
+    "id": "weather",
+    "title": "一场台风，为什么要预测一千次？",
+    "tags": [
+      "气象预测",
+      "科学发现",
+      "不确定性"
+    ],
+    "kind": "研究进展",
+    "source": "Google DeepMind · Nature",
+    "date": "2026-08-06",
+    "url": "https://www.nature.com/articles/s41586-026-10953-2",
+    "change": "WeatherNext 同时推演全球天气和局地气旋。团队现已用一千种可能情景估计风暴风险，报告的平均预测水平相当于多争取了一天。",
+    "limit": "片中海岸和路径均为示意。平均表现不保证每场风暴都更早预警，实际决策请看当地官方预报。",
+    "question": "当两条可能路线相距很远时，怎样提醒居民才不会制造误解？",
+    "further": "https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/",
+    "seconds": 41,
+    "project": "WeatherNext"
+  },
+  {
+    "id": "infra",
+    "title": "模型的临时记忆，能压到多小？",
+    "tags": [
+      "基础设施",
+      "大语言模型",
+      "模型压缩"
+    ],
+    "kind": "研究进展",
+    "source": "Google Research",
+    "date": "2026-03-24",
+    "url": "https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/",
+    "change": "TurboQuant 先旋转表示信息的向量，用更少的刻度记录它们，再用很少的信息纠正误差，减轻长对话的显存压力。",
+    "limit": "六分之一针对特定测试中的键值缓存。整台设备的内存没有等比例缩小，任务换了也要重测。",
+    "question": "如果要从很长的病历里找出一个小数点，怎样验证压缩足够可靠？",
+    "further": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5c802ef38ab6e366c2ea06eee554c088-Paper-Conference.pdf",
+    "seconds": 42,
+    "project": "TurboQuant"
+  },
+  {
+    "id": "tube",
+    "title": "受够了推荐算法，他自己做了个视频网站",
+    "tags": [
+      "个人软件",
+      "推荐系统",
+      "人机协作"
+    ],
+    "kind": "作者观点",
+    "source": "Andrej Karpathy",
+    "date": "2026-10-31",
+    "url": "https://karpathy.bearblog.dev/hacker-tube/",
+    "change": "卡帕西用编程助手整理社区读者反复推荐的 6,454 条视频。他拿正中间一帧当封面，把挑选口味的权力留在本机。",
+    "limit": "两小时是他的个人记录。域名和服务器仍需准备，社区里的高频推荐也带有群体偏好。",
+    "question": "如果亲手写推荐规则，你会给从没看过的领域留几个位置？",
+    "further": "https://hackertube.org/",
+    "seconds": 38,
+    "project": "Andrej Karpathy"
+  },
+  {
+    "id": "predict",
+    "title": "机器人在脑中试走，能想多远？",
+    "tags": [
+      "世界模型",
+      "机器人",
+      "自监督学习"
+    ],
+    "kind": "研究进展",
+    "source": "Meta FAIR · Alrasheed 等",
+    "date": "2026-09-30",
+    "url": "https://arxiv.org/abs/2609.39235",
+    "change": "V-JEPA 2 可以不画出完整未来画面，只预测重要特征。一篇后续预印本追问，在多远的目标上，这种想象还能指对路？",
+    "limit": "在所测环境中，目标超出短期推演范围太远时，动作选择的可靠性下降。论文尚未经同行评审。",
+    "question": "把远处的目标拆成几个近处的路标，会比让它想得更远有效吗？",
+    "further": "https://arxiv.org/abs/2506.09985",
+    "seconds": 37,
+    "project": "V-JEPA 2"
+  },
+  {
+    "id": "vision",
+    "title": "一眼追踪 16 个目标，怎么做到的？",
+    "tags": [
+      "计算机视觉",
+      "多模态",
+      "实时系统"
+    ],
+    "kind": "开源项目",
+    "source": "Meta AI",
+    "date": "2026-03-27",
+    "url": "https://github.com/facebookresearch/sam3/blob/main/RELEASE_SAM3p1.md",
+    "change": "SAM 3.1 把多件物体的追踪任务打包处理。过去要为不同物体反复做的计算，如今一次可以照看最多 16 个目标。",
+    "limit": "校车动画是方法示意。处理得更快，并不能自动解决遮挡后认错车的问题。",
+    "question": "只输入一句描述，体育转播能否一直跟紧你喜欢的球员？",
+    "further": "https://ai.meta.com/blog/segment-anything-model-3/",
+    "seconds": 37,
+    "project": "SAM 3.1"
+  },
+  {
+    "id": "fold",
+    "title": "猜到分子形状之后，还能猜什么？",
+    "tags": [
+      "分子科学",
+      "科学发现"
+    ],
+    "kind": "研究进展",
+    "source": "Isomorphic Labs",
+    "date": "2026-02-10",
+    "url": "https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier",
+    "change": "从 AlphaFold 3 到 IsoDDE，研究团队把问题从「长成什么样」推进到「可能在哪里结合、能结合多紧」。",
+    "limit": "团队报告的是结构与结合相关预测。动画是示意，预测结果不能证明一种药物安全有效。",
+    "question": "如果模型对陌生分子最没把握，科学家该怎样分配实验机会？",
+    "further": "https://www.isomorphiclabs.com/articles/building-a-new-path-to-make-medicines-with-ai",
+    "seconds": 41,
+    "project": "IsoDDE"
+  },
+  {
+    "id": "genie",
+    "title": "AI 生成的世界，能走进去吗？",
+    "tags": [
+      "世界模型",
+      "多模态",
+      "交互生成"
+    ],
+    "kind": "研究进展",
+    "source": "Google DeepMind",
+    "date": "2026-10-27",
+    "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+    "change": "在 Genie 4 的演示里，玩家能临时改变天气，场景、环境声和人物对白会一起生成。世界得跟得上你突如其来的决定。",
+    "limit": "短片里的金色大树和漂浮石头是思想实验。生成画面看起来合理，仍不能保证物理规律在每一刻都成立。",
+    "question": "如果机器人在这样的世界里学走路，哪些经验能带回现实？",
+    "further": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
+    "seconds": 39,
+    "project": "Genie 4"
+  }
+]

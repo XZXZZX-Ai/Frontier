@@ -166,7 +166,7 @@ function play(f){
   if(!player.open)player.showModal();
   player.scrollTop=0;
   video.poster='media/'+f.id+'.webp';
-  video.src='media/'+f.id+'.mp4';
+  video.src='media/'+f.id+'.mp4?v=music1';
   video.onloadedmetadata=()=>{
     const last=watched[f.id]?.time||0;
     if(last>1&&last<video.duration-.65)video.currentTime=last;

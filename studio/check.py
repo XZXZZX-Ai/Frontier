@@ -17,6 +17,8 @@ from urllib.request import Request, urlopen
 STUDIO = Path(__file__).resolve().parent
 ROOT = STUDIO.parent
 MEDIA = ROOT / 'dist/media'
+MUSIC = STUDIO / 'music'
+FPS = 20
 
 
 def read(path):
@@ -97,13 +99,17 @@ def metadata(film, titles):
 
 def captions(key):
     script = (STUDIO/'scripts'/f'{key}.txt').read_text(encoding='utf-8').strip()
-    # voice.py 支持“屏幕文字~朗读文字”，只核对前半段。
-    lines = [part.partition('~')[0] for row in script.splitlines() for part in row.split('|')]
+    scenes = [row.split('|') for row in script.splitlines()]
+    require(all(len(scene) == 2 for scene in scenes), '每幕应有两句字幕，以 | 分隔')
+    lines = [part for scene in scenes for part in scene]
     require(lines and all(map(nonempty, lines)), '脚本或字幕为空')
-    cache = ROOT/'.cache'/f'{key}.json'
-    if cache.exists():
-        require(lines == [cue['text'] for cue in read(cache)], '脚本和本地字幕缓存不一致')
-    return cache.exists()
+    timing = read(STUDIO/'timing.json')[key]
+    times, frames = timing['times'], timing['frames']
+    require(type(frames) is int and frames > 0, '总帧数无效')
+    require(len(times) == len(lines) + 1, '字幕数量和时间点不匹配')
+    require(0 <= times[0] and times[-1] <= frames/FPS and
+            all(a < b for a, b in zip(times, times[1:])), '字幕时间点越界或未递增')
+    return lines, times, frames
 
 
 def run(*args):
@@ -112,15 +118,30 @@ def run(*args):
     return proc
 
 
-def probe(path, seconds):
+def music_hash(path):
+    # 比较压缩音频包，忽略封装格式和文件元数据。
+    return run('ffmpeg', '-v', 'error', '-i', path, '-map', '0:a:0', '-c:a', 'copy',
+               '-f', 'streamhash', '-hash', 'sha256', '-').stdout.strip()
+
+
+def probe(path, seconds, frames, music):
     streams = json.loads(run('ffprobe', '-v', 'error', '-of', 'json', '-show_entries',
-                             'stream=codec_type,duration', path).stdout)['streams']
+                             'stream=codec_type,codec_name,duration,nb_frames', path).stdout)['streams']
+    expected = frames/FPS
+    require(abs(expected - seconds) <= .51, '片单秒数与时间表不符')
     for kind, name in [('audio', '音频'), ('video', '视频')]:
-        stream = next((s for s in streams if s['codec_type'] == kind), None)
-        require(stream, f'缺少{name}轨')
+        tracks = [s for s in streams if s['codec_type'] == kind]
+        require(len(tracks) == 1, f'应有且仅有一条{name}轨')
+        stream = tracks[0]
         duration = float(stream.get('duration', 0))
-        require(duration > 0 and abs(duration - seconds) <= 1.1,
-                f'{name}时长 {duration:.2f} 秒，与片单 {seconds} 秒不符')
+        require(duration > 0 and abs(duration - expected) <= .1,
+                f'{name}时长 {duration:.2f} 秒，与时间表 {expected:.2f} 秒不符')
+        if kind == 'video':
+            require(int(stream['nb_frames']) == frames, '画面帧数与时间表不符')
+        else:
+            require(stream['codec_name'] == 'aac', '配乐应为 AAC 格式')
+    require(music.is_file(), f'缺少配乐 {music.name}')
+    require(music_hash(path) == music_hash(music), '成片音轨与配乐文件不一致')
 
 
 def decode(path):
@@ -151,7 +172,7 @@ def main():
     titles = read(STUDIO/'titles.json')
     require(isinstance(titles, dict), '片头标题索引应为对象')
     ids, links = set(), set()
-    errors = cached = 0
+    errors = 0
     for index, film in enumerate(films, 1):
         key = film.get('id')
         try:
@@ -163,14 +184,14 @@ def main():
             links.add(film['url'])
             if film.get('further'):
                 links.add(film['further'])
-            cached += captions(key)
+            _, _, frames = captions(key)
             cover = MEDIA/f'{key}.webp'
             with cover.open('rb') as src:
                 header = src.read(16)
             require(header[:4] == b'RIFF' and header[8:12] == b'WEBP' and cover.stat().st_size > 16,
                     '封面文件无效')
             path = MEDIA/f'{key}.mp4'
-            probe(path, film['seconds'])
+            probe(path, film['seconds'], frames, MUSIC/f'{key}.m4a')
             if args.deep:
                 decode(path)
         except (KeyError, OSError, TypeError, ValueError) as exc:
@@ -179,8 +200,8 @@ def main():
     if args.links:
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(check_link, sorted(links)))
-    print(f'共检查 {len(films)} 部，{errors} 部失败。已对照 {cached} 份本地字幕缓存。')
-    print('字幕缓存只核对文字。烧录效果、同步、内容与出处仍需实看。')
+    print(f'共检查 {len(films)} 部，{errors} 部失败。')
+    print('已检查字幕时间表、帧数和配乐一致性。仍请实看片段，确认字幕可读、音乐无人声。')
     return int(bool(errors))
 
 

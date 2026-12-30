@@ -26,7 +26,7 @@ $('#find').click();$('#query').value='Infra';$('#query').oninput();assert.ok(all
 $('#player .close').click();
 for(const f of films){
   $('[data-id="'+f.id+'"] .open').click();
-  assert.ok(v.src.endsWith(f.id+'.mp4'));assert.equal($('#source a').href,f.url);assert.equal($('#nowTitle').textContent,f.title);$('#player .close').click();
+  assert.ok(new URL(v.src).pathname.endsWith(f.id+'.mp4'));assert.equal($('#source a').href,f.url);assert.equal($('#nowTitle').textContent,f.title);$('#player .close').click();
 }
 console.log('Passed catalogue, featured, save, history, resume, random, filter, search, media paths and citation targets in jsdom');
 dom.window.close();

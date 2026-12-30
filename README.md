@@ -21,6 +21,6 @@
 
 ## 素材与工具
 
-动画由 [studio](studio/) 中的 Python 绘图程序逐帧生成。封面由 OpenAI 图像生成工具创作。普通话旁白通过 [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 运行 [MeloTTS](https://github.com/myshell-ai/MeloTTS)。页面标题使用 [Noto Sans CJK](https://github.com/notofonts/noto-cjk) 的简体中文粗黑字子集，附[字体许可](dist/font-license.txt)。各片的论文、作者文章和项目在片单中逐条标注。
+动画由 [studio](studio/) 中的 Python 绘图程序逐帧生成。封面由 OpenAI 图像生成工具创作。每片使用独立的[原创纯音乐](studio/music/)，由 OpenAI Sound 生成，再调整节奏、响度和淡入淡出。动画与中文字幕独立传达内容，片中不含配音。页面标题使用 [Noto Sans CJK](https://github.com/notofonts/noto-cjk) 的简体中文粗黑字子集，附[字体许可](dist/font-license.txt)。各片的论文、作者文章和项目在片单中逐条标注。
 
 网站与内容由同一份静态目录发布。没有自动更新计划。仓库不保存账户凭据和网站访问数据。

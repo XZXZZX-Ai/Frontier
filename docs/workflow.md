@@ -14,36 +14,33 @@
 
 对照其他候选，选一个能增加新视角的。技术扎堆就换观察尺度或证据来源。话题相似但确有相反结论，做成对照也很好。缺少证据的构想可以讲，明确它是设想，说明什么观察能检验它。只有术语介绍的脚本先改成前沿问题再拍。
 
-## 2. 讲给第一次听的人
+## 2. 讲给第一次接触这个问题的人
 
 - 开场就发生一件事。例如第一杯咖啡流得太快，机械手怎么办？
-- 画出关键变化。用同一个例子把修改前后放在一起，明确实验和示意的区别。问自己，去掉旁白后画面还解释了什么？
+- 画出关键变化。用同一个例子把修改前后放在一起，明确实验和示意的区别。关掉音乐试读一遍，画面和字幕要能把问题讲清楚。
 - 收尾给出边界或判断。例如机器人能按秒数修正动作，仍不知道你觉得好不好喝。以亲历者为线索时，点出谁在做决定、哪些信息只是个人自述。
 
 ## 3. 做片
 
-仅需播放网站或核对已发布的影片时，跳过模型安装。重新制作需要 Python 3.12、FFmpeg（含 ffprobe、libx264）、Noto Sans CJK 字体。下方按 Linux 和仓库根目录编写。
+首批短片使用各自的纯音乐，不配旁白、对白、歌声或音效。播放成片无需安装工具。重新绘制需要 Python 3.12、FFmpeg（含 ffprobe、libx264）和 Noto Sans CJK 字体。以下命令在仓库根目录执行。
 
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install -r studio/requirements.txt
-mkdir -p .cache
-curl -fL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2 -o .cache/melo.tar.bz2
-tar -xjf .cache/melo.tar.bz2 -C .cache
 ```
 
-已下载同一模型时可以将环境变量 `MELO` 指向模型目录。程序使用 `/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc` 中的简体中文字形。其他系统需替换文件路径。
+绘图程序使用 `/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc` 中的简体中文字形。其他系统需替换文件路径。
 
-1. 在 `dist/films.json` 加一条记录，沿用稳定的英文短标识。第一个方向是主方向，后面放交叉方向。新增名称会自动进入菜单。填写作品名、出处、日期、变化、边界和追问。延伸链接可省略。首页四个精选片的专用短标题和介绍在 `dist/app.js` 的 `feature` 中。
-2. 在 `studio/titles.json` 填入画面上的简短名称。新建 `studio/scripts/标识.txt`，每行一幕，用竖线分开两句，使用现有模板时写五幕。多音字可以用 `字幕~实际朗读文本`。有更合适的表现形式就另写分镜。
-3. 准备有使用权的横版封面，存为 `dist/media/标识.webp`。在绘图模块提供 `draw(im, key, i, p, t)`，分别为画布、标识、从零开始的幕号、本幕进度与全片秒数。在 `studio/render.py` 的 GROUPS 登记标识。字幕占下方区域，关键信息放在纵坐标 90 到 570 像素内。
-4. 执行以下命令。示例只制作机器人咖啡片。旁白按句缓存，变更声音模型时使用新的缓存目录。程序根据实际录音时长安排镜头，输出含声音与字幕的视频。
+1. 在 `dist/films.json` 增加片单记录，使用稳定的英文标识。第一个标签为主方向，其他为交叉方向。填写片名、出处、日期、变化、边界和追问。首页精选片另在 `dist/app.js` 的 `feature` 中配置。
+2. 在 `studio/titles.json` 写片头名称，在 `studio/scripts/标识.txt` 写中文字幕。每行一幕，两句用竖线分隔。把时间表写入 `studio/timing.json`，`frames` 是每秒 20 帧下的总帧数，`times` 按秒记录首句起点和各句终点。首句提前显示至片头，末句保持到片尾。静音试看，给长句留够阅读时间。
+3. 封面放在 `dist/media/标识.webp`。绘图模块提供 `draw(im, key, i, p, t)`，参数分别为画布、标识、从零开始的幕号、本幕进度与全片秒数。在 `studio/render.py` 的 GROUPS 登记模块与标识。主要画面放在纵坐标 90 到 570 像素内。
+4. 为题材挑选原创或已获授权的纯音乐。试听整曲，确认没有人声、旁白或额外音效。对齐成片时长，处理首尾和音量。首批片的综合响度约为 −18 LUFS（感知响度单位）。将定稿编码为双声道 AAC 音频，保存为 `studio/music/标识.m4a`。
+5. 运行以下命令重制一片并检查全库。渲染器会直接复制这条配乐，新版不会读取旧的语音缓存。
 
 ```sh
-.venv/bin/python studio/voice.py coffee
 .venv/bin/python studio/render.py coffee
 python studio/index_films.py
-python studio/check.py --deep --links
+python studio/check.py --deep
 ```
 
 ## 4. 验收与发布
@@ -51,10 +48,10 @@ python studio/check.py --deep --links
 |检查|用途|发现问题后|
 |---|---|---|
 |`python studio/check.py topics`|查看方向、来源和旧题|作为编辑建议，保留有价值的例外|
-|`python studio/check.py`|片单、素材、脚本、时长、音画轨道|缺文件、标识冲突或时长不符时修正源文件|
+|`python studio/check.py`|片单、素材、字幕时轴、帧数、唯一音轨与指定配乐的一致性|缺文件、标识冲突或时长不符时修正源文件|
 |`--deep`|完整解码，检查全片近黑、静止、静音|检查异常文件并重新编码|
 |`--links`|访问原始网址|临时网络问题只提醒，人工确认材料是否仍有效|
-|人工审片|读原文，听专名、数字和多音字，抽看各幕与字幕|检查带条件的结论、示意和事实有没有混淆|
+|人工审片|读原文，静音试读字幕，再试听配乐、音量与首尾衔接|检查带条件的结论、示意和事实有没有混淆|
 |页面回归|桌面和手机开播、拖动、关闭续播、搜索、切换方向、收藏、访问出处|检查窄屏标题、播放按钮、字幕和历史是否可用|
 
 发布时仅提交确认过的作品和制作源文件。将同一版本的 `dist/` 部署至所选 Sites 站点。核对部署返回的网址、仓库分支和提交号。页面发布与代码推送是两件事，分别确认。遇到需纠正的结论，把改动、原因与出处写在提交说明里。
